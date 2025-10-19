@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국악 가상악기 SFZ 컬렉션</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 전통적인 분위기를 위한 커스텀 색상 및 폰트 설정 */
+        :root {
+            --color-primary: #588157; /* 옥색/비취색 계열 */
+            --color-secondary: #2c3a50; /* 깊은 남색/먹색 계열 */
+            --color-background: #F8F7F3; /* 전통 한지색 계열 */
+            --color-text: #2c3a50;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container-box {
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 2px solid var(--color-primary);
+        }
+
+        .header-bg {
+            background-color: var(--color-secondary);
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%236B7280' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20H0Z M40 40V20L20 40H40Z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .instrument-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .instrument-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .download-button:hover {
+            background-color: #4A6E49; /* Slightly darker jade on hover */
+            transform: translateY(-1px);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-jade': 'var(--color-primary)',
+                        'secondary-dark': 'var(--color-secondary)',
+                        'hanji-bg': 'var(--color-background)',
+                    }
+                }
+            }
+        }
+
+        // 악기 목록 데이터
+        const instrumentData = {
+            '관악기 (Wind)': [
+                { name: "단소", details: ["기본 음색"] },
+                { name: "소금", details: ["기본 음색"] },
+                { name: "대금", details: ["통합", "산조", "정악"] },
+                { name: "피리", details: ["세피리", "향피리", "당피리"] },
+                { name: "훈", details: ["기본 음색"] },
+                { name: "태평소", details: ["기본 음색"] }
+            ],
+            '현악기 (String)': [
+                { name: "해금", details: ["기본 음색"] },
+                { name: "아쟁", details: ["산조", "정악 (개나리활)", "정악 (말꼬리활)"] },
+                { name: "가야금", details: ["산조", "정악", "25현금", "18현금"] },
+                { name: "거문고", details: ["기본 음색"] },
+                { name: "양금", details: ["기본 음색"] }
+            ],
+            '타악기 (Percussion)': [
+                { name: "장구", details: ["기본 음색"] },
+                { name: "편종", details: ["기본 음색"] },
+                { name: "편경", details: ["기본 음색"] }
+            ]
+        };
+
+        function renderInstruments() {
+            const container = document.getElementById('instrument-container');
+            if (!container) return;
+
+            // 악기 목록을 동적으로 생성
+            let html = '';
+            for (const category in instrumentData) {
+                html += `
+                    <div class="mb-10">
+                        <h2 class="text-3xl font-bold border-b-4 border-primary-jade pb-2 mb-6 text-secondary-dark leading-tight">${category}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                `;
+                instrumentData[category].forEach(instrument => {
+                    html += `
+                        <div class="instrument-card bg-white p-6 rounded-lg shadow-md hover:shadow-xl">
+                            <h3 class="text-xl font-semibold mb-2 text-primary-jade">${instrument.name}</h3>
+                            <ul class="space-y-1 text-gray-700 text-sm list-disc pl-5">
+                                ${instrument.details.map(detail => `<li>${detail}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // 페이지 로드 시 악기 목록 렌더링
+        window.onload = renderInstruments;
+    </script>
+</head>
+<body>
+
+    <div class="header-bg p-8 md:p-16 rounded-b-xl shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M15 9l-3 3-3-3" />
+                <path d="M12 18V5" />
+                <path d="M12 5H5l7-3 7 3h-7" />
+            </svg>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-wider">
+                국악 가상악기 SFZ
+            </h1>
+            <p class="text-xl text-gray-200 font-light">
+                서울대학교 예술과학센터 Gugak VSTi 변환
+            </p>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 mt-6 md:mt-10">
+        
+        <div class="container-box rounded-2xl p-6 md:p-10 mb-10">
+            <h2 class="text-3xl font-bold text-secondary-dark mb-4">소개</h2>
+            <p class="text-lg text-gray-700">
+                이 페이지는 서울대학교 예술과학센터(<a href="http://www.catsnu.com/Project/GugakVSTi.aspx" target="_blank" class="text-primary-jade hover:underline font-medium">CATSNU</a>)에서 제공했던 국악 가상악기(Gugak VSTi)를 범용적인 SFZ 포맷으로 변환한 컬렉션을 소개합니다. 
+                단아하고 깊이 있는 국악기의 소리를 다양한 샘플러에서 활용해보세요.
+            </p>
+
+            <a href="국악기.zip" class="block w-full md:w-auto mt-6">
+                <button class="download-button flex items-center justify-center space-x-2 bg-primary-jade text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition duration-150 ease-in-out">
+                    
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>국악기 전체 다운로드</span>
+                </button>
+            </a>
+        </div>
+
+        <div id="instrument-container" class="mt-12">
+            
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 mt-12 border-t border-gray-300">
+        <p class="text-sm text-gray-600">
+            데이터 출처: 서울대학교 예술과학센터 | SFZ 변환 컬렉션
+        </p>
+    </footer>
+
+</body>
+</html>
